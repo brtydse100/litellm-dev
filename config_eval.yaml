@@ -1,0 +1,20 @@
+model_list:
+  - model_name: scripted-agent
+    litellm_params:
+      model: lm_studio/scripted-agent
+      api_base: http://127.0.0.1:4555/v1
+      api_key: none
+  - model_name: clef
+    litellm_params:
+      model: ollama/clef-flash
+      api_base: http://localhost:11555
+    model_info:
+      mode: decisions
+  - model_name: drex
+    litellm_params:
+      model: nace/drex-max-v2
+      api_key: os.environ/NACE_API_KEY
+general_settings:
+  store_model_in_db: true
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
